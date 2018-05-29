@@ -9,4 +9,13 @@
 
 * **BoundaryCallback** - PagedList가 사용 가능한 데이터의 끝에 도달하면 신호를 보냅니다.
 
-* **PagedListAdapter** - RecyclerView의 PagedLists에서 페이징 된 데이터를 표시하는 RecyclerView.Adapter.PagedListAdapter는 페이지가로드 될 때 PagedList 로드 콜백을 수신하고 DiffUtil을 사용하여 새 PagedList를 수신 할 때 세밀한 업데이트를 계산합니다.
+* **PagedListAdapter** - RecyclerView의 PagedLists에서 페이징 된 데이터를 표시하는 RecyclerView.Adapter.PagedListAdapter는 페이지가 로드 될 때 PagedList 로드 콜백을 수신하고 DiffUtil을 사용하여 새 PagedList를 수신 할 때 세밀한 업데이트를 계산합니다.
+
+## Wrap up
+
+DataSource.Factory (implemented by Room)는 DataSource를 만듭니다. 그런 다음 LivePagedListBuilder는 전달 된 DataSource.Factory, BoundaryCallback 및 PagedList 구성을 사용하여 LiveData<PagedList>를 작성합니다. 이 LivePagedListBuilder 객체는 PagedList 객체를 생성합니다. PagedList가 만들어지면 동시에 두 가지 일이 발생합니다.
+
+* LiveData는 새 PagedList를 ViewModel에 내보내고 ViewModel은 UI에 전달합니다. UI는 변경된 PagedList를 관찰하고 PagedListAdapter를 사용하여 PagedList 데이터를 표시하는 RecyclerView를 업데이트합니다. (다음 애니메이션에서 빈 칸으로 표시).
+* PagedList는 DataSource에서 첫 번째 데이터 청크를 가져 오려고 합니다. DataSource가 비어있는 경우 (예 : 앱이 처음으로 시작되고 데이터베이스가 비어있는 경우) BoundaryCallback.onZeroItemsLoaded ()가 호출됩니다. 이 방법에서 BoundaryCallback은 네트워크에서 더 많은 데이터를 요청하고 응답 데이터를 데이터베이스에 삽입합니다.
+
+![](https://codelabs.developers.google.com/codelabs/android-paging/img/a4f392ad4ae49042.png)
