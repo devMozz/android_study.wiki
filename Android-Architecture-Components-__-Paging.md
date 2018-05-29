@@ -19,3 +19,11 @@
 * PagedList는 DataSource에서 첫 번째 데이터 청크를 가져 오려고 합니다. DataSource가 비어있는 경우 (예 : 앱이 처음으로 시작되고 데이터베이스가 비어있는 경우) BoundaryCallback.onZeroItemsLoaded ()가 호출됩니다. 이 방법에서 BoundaryCallback은 네트워크에서 더 많은 데이터를 요청하고 응답 데이터를 데이터베이스에 삽입합니다.
 
 ![](https://codelabs.developers.google.com/codelabs/android-paging/img/a4f392ad4ae49042.png)
+
+데이터가 DataSource에 삽입되면 새 PagedList 객체가 만들어집니다 (다음 애니메이션에서 채워진 사각형으로 표시됨). 그런 다음 새 데이터 객체는 LiveData를 사용하여 ViewModel과 UI로 전달되고 PagedListAdapter를 사용하여 표시됩니다.
+
+![](https://codelabs.developers.google.com/codelabs/android-paging/img/e6a52e528d1c22db.png)
+
+사용자가 스크롤하면 PagedList는 DataSource가 더 많은 데이터를 로드 하도록 요청하여 데이터베이스에서 다음 데이터 청크를 쿼리합니다. PagedList가 DataSource에서 사용 가능한 모든 데이터를 호출하면 BoundaryCallback.onItemAtEndLoaded()가 호출됩니다. BoundaryCallback은 네트워크에서 데이터를 요청하고 응답 데이터를 데이터베이스에 삽입합니다. 그런 다음 새로 로드 된 데이터를 기반으로 UI가 다시 채워집니다.
+
+![](https://codelabs.developers.google.com/codelabs/android-paging/img/576f0df1cc74cb0a.png)
